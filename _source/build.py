@@ -430,6 +430,7 @@ def static_page(title, desc, canon, body, current, ldobjs, ogimg, keywords=""):
 {f'<meta name="keywords" content="{esc(keywords)}">' if keywords else ''}
 <link rel="canonical" href="{canon}">
 <meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="GGfX1EdMkaSLwSB5aiyg3Xqo6Mi_f28EDbet8G5wcgo" />
 <meta property="og:type" content="article"><meta property="og:site_name" content="Rock Stone">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE_URL}/img/{ogimg}">
