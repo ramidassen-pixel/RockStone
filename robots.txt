@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ramidassen-pixel.github.io/rockstone/sitemap.xml
