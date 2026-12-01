@@ -1,7 +1,7 @@
 # Rock Stone Blog
 
 Tile and building materials blog for Rock Stone, Liberia. Hosted free on GitHub Pages:
-https://ramidassen-pixel.github.io/rockstone/
+https://ramidassen-pixel.github.io/RockStone/
 
 - Pages: `index.html`, buying guide, tile calculator, bathroom ideas, partner program
 - SEO: per-page titles/descriptions, canonical links, Open Graph, JSON-LD (LocalBusiness, BlogPosting, FAQ, Breadcrumb), `sitemap.xml`, `robots.txt`

@@ -3,7 +3,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from content import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SITE_URL = os.environ.get("SITE_URL", "https://ramidassen-pixel.github.io/rockstone")
+SITE_URL = os.environ.get("SITE_URL", "https://ramidassen-pixel.github.io/RockStone")
 SHARE_URL = os.environ.get("SHARE_URL", "")  # artifact link, filled after first publish
 
 CSS = r"""
@@ -459,9 +459,10 @@ def build_static(outdir):
     sm = "\n".join(f'  <url><loc>{SITE_URL}/{"" if fn=="index.html" else fn}</loc><lastmod>2026-12-01</lastmod></url>' for fn,*_ in pages)
     open(os.path.join(outdir,"sitemap.xml"),"w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
     open(os.path.join(outdir,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
-    shutil.copytree(os.path.join(HERE,"img"), os.path.join(outdir,"img"), dirs_exist_ok=True)
+    if os.path.isdir(os.path.join(HERE,"img")):
+        shutil.copytree(os.path.join(HERE,"img"), os.path.join(outdir,"img"), dirs_exist_ok=True)
 
 if __name__ == "__main__":
-    build_artifact(os.path.join(HERE, "index.html"))
+    if len(sys.argv) == 1: build_artifact(os.path.join(HERE, "index.html"))
     build_static(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "site"))
     print("ok")
