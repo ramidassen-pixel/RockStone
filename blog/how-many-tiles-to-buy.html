@@ -27,7 +27,7 @@
   <p class="eyebrow">Tile guide</p>
   <h1>How many tiles to buy for your room</h1>
   <p class="meta">By Ramie Dassen, Rock Stone · 3 December 2026</p>
-  <p class="lead">Running out of tiles halfway through a job is a common problem. A few minutes with a tape measure can stop it.</p>
+  <p class="lead">Running out of tiles halfway through a job is a common problem. A few minutes with a tape measure can stop it. Use the calculator below, or work it out by hand.</p>
   <h2>Step by step</h2>
   <ol>
     <li><strong>Measure the area.</strong> Multiply the length by the width of the floor or wall, in metres. A floor 4 m long and 3 m wide is 4 × 3 = 12 m².</li>
@@ -36,6 +36,52 @@
     <li><strong>Add extra for cuts and breakage.</strong> For a straight layout add 10%. 34 × 1.10 = 37.4, so buy 38 tiles.</li>
   </ol>
   <p>If a tile box says how many square metres it covers, divide your area by that number and round up to get the number of boxes.</p>
+  <section class="calc" aria-labelledby="calc-h">
+    <h2 id="calc-h">Tile calculator</h2>
+    <p class="meta">Enter your room and tile size. It works out the tiles and boxes using the steps above. This is an estimate. Check the box label for pieces per box.</p>
+    <form id="calc" class="calc-grid" onsubmit="return false">
+      <label>Length (m)<input id="c-len" type="number" min="0" step="0.1" value="4" inputmode="decimal"></label>
+      <label>Width (m)<input id="c-wid" type="number" min="0" step="0.1" value="3" inputmode="decimal"></label>
+      <label>Tile size
+        <select id="c-size">
+          <option value="0.6x0.6" selected>60 × 60 cm</option>
+          <option value="0.6x1.2">60 × 120 cm</option>
+          <option value="0.3x0.6">30 × 60 cm</option>
+          <option value="0.4x0.4">40 × 40 cm</option>
+          <option value="0.3x0.3">30 × 30 cm</option>
+          <option value="0.25x0.4">25 × 40 cm</option>
+        </select></label>
+      <label>Pieces per box<input id="c-box" type="number" min="1" step="1" value="4"></label>
+      <label>Layout
+        <select id="c-lay">
+          <option value="1.10">Straight (+10%)</option>
+          <option value="1.15">Diagonal (+15%)</option>
+        </select></label>
+    </form>
+    <div class="calc-out" aria-live="polite">
+      <p><b id="r-area">0</b><span>m² to cover</span></p>
+      <p><b id="r-pcs">0</b><span>tiles with extra</span></p>
+      <p><b id="r-box">0</b><span>boxes</span></p>
+    </div>
+    <p><a class="btn" id="c-send" href="mailto:rockstone20026@gmail.com">Email this list to Rock Stone</a></p>
+  </section>
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)};
+    function run(){
+      var a=(parseFloat($('c-len').value)||0)*(parseFloat($('c-wid').value)||0);
+      var d=$('c-size').value.split('x'), t=parseFloat(d[0])*parseFloat(d[1]);
+      var per=Math.max(1,parseInt($('c-box').value,10)||1), x=parseFloat($('c-lay').value);
+      var pcs=a>0?Math.ceil(Math.ceil(a/t)*x):0, box=Math.ceil(pcs/per);
+      $('r-area').textContent=a.toFixed(1); $('r-pcs').textContent=pcs; $('r-box').textContent=box;
+      var size=$('c-size').options[$('c-size').selectedIndex].text;
+      var body='Hello Rock Stone,\n\nPlease send me a price for '+box+' boxes ('+pcs+' tiles) of '+size+' tiles for about '+a.toFixed(1)+' m2.\nI would also like tile glue and spacers.\n\nThank you.';
+      $('c-send').href='mailto:rockstone20026@gmail.com?subject='+encodeURIComponent('Tile price request')+'&body='+encodeURIComponent(body);
+    }
+    ['c-len','c-wid','c-size','c-box','c-lay'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});
+    run();
+  })();
+  </script>
   <section class="facts">
     <h2>The facts</h2>
     <ul>
