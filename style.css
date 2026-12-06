@@ -247,3 +247,6 @@ svg.i { width: 34px; height: 34px; flex: none; fill: none; stroke: var(--gold); 
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* If an outside photo cannot load, show a soft stone surface instead of a broken image */
+.card, .photo, .form-photo { background: linear-gradient(135deg, #e9e3d8 0%, #d8cfbf 45%, #e6dfd2 70%, #cfc5b3 100%); }
+img.missing { visibility: hidden; }

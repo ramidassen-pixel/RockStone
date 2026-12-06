@@ -178,5 +178,6 @@
   });
 }
 </script>
+<script>document.querySelectorAll('img').forEach(i=>{const f=()=>i.classList.add('missing');if(i.complete&&!i.naturalWidth)f();else i.addEventListener('error',f)});</script>
 </body>
 </html>
