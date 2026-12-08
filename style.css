@@ -248,5 +248,9 @@ svg.i { width: 34px; height: 34px; flex: none; fill: none; stroke: var(--gold); 
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 /* If an outside photo cannot load, show a soft stone surface instead of a broken image */
-.card, .photo, .form-photo { background: linear-gradient(135deg, #e9e3d8 0%, #d8cfbf 45%, #e6dfd2 70%, #cfc5b3 100%); }
+.photo, .form-photo { background: linear-gradient(135deg, #e9e3d8 0%, #d8cfbf 45%, #e6dfd2 70%, #cfc5b3 100%); }
 img.missing { visibility: hidden; }
+/* Card picture: a gold line drawing on stone sits under each outside photo, so the card never looks empty */
+.card .pic { position: relative; display: grid; place-items: center; background: linear-gradient(135deg, #2a2723, #1e1c19); }
+.card .pic img { position: absolute; inset: 0; }
+.card .art { width: 46%; height: auto; fill: none; stroke: var(--gold); stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
