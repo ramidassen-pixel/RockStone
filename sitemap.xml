@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ramidassen-pixel.github.io/RockStone/</loc><lastmod>2026-12-03</lastmod></url>
@@ -13,4 +16,5 @@
   <url><loc>https://ramidassen-pixel.github.io/RockStone/blog/tile-glue-coverage.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://ramidassen-pixel.github.io/RockStone/blog/marble-tile-care.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://ramidassen-pixel.github.io/RockStone/credits.html</loc><lastmod>2026-12-06</lastmod></url>
-</urlset>
+{% for post in site.posts %}  <url><loc>{{ site.url }}{{ site.baseurl }}{{ post.url }}</loc><lastmod>{{ post.date | date: "%Y-%m-%d" }}</lastmod></url>
+{% endfor %}</urlset>

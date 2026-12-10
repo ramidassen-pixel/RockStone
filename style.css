@@ -254,3 +254,10 @@ img.missing { visibility: hidden; }
 .card .pic { position: relative; display: grid; place-items: center; background: linear-gradient(135deg, #2a2723, #1e1c19); }
 .card .pic img { position: absolute; inset: 0; }
 .card .art { width: 46%; height: auto; fill: none; stroke: var(--gold); stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Posts written in Markdown (_posts folder) */
+.post-body { display: grid; gap: 14px; }
+.post-body h2 { margin: 28px 0 0; font-size: 1.35rem; font-weight: 500; }
+.post-body img { max-width: 100%; height: auto; }
+.post-photo { margin: 8px 0 0; }
+.post-photo img { width: 100%; height: auto; display: block; }
