@@ -1,0 +1,15 @@
+# Settings for GitHub Pages. You do not need to change this file.
+title: Rock Stone
+url: "https://ramidassen-pixel.github.io"
+baseurl: "/RockStone"
+permalink: /blog/:title.html
+markdown: kramdown
+exclude:
+  - README.md
+  - HOW-TO-ADD-A-BLOG-POST.md
+defaults:
+  - scope:
+      path: "_posts"
+    values:
+      layout: post
+future: true
